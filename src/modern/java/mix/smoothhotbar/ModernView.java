@@ -3,7 +3,6 @@ package mix.smoothhotbar;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -92,13 +91,13 @@ public final class ModernView implements HotbarView {
 
     @Override
     public void sprite(HudSprite sprite, int x, int y) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITES[sprite.ordinal()], x, y, sprite.width(), sprite.height());
+        ModernSprites.blit(graphics, SPRITES[sprite.ordinal()], x, y, sprite.width(), sprite.height());
     }
 
     @Override
     public void attackProgress(int x, int y, int pixels) {
         if (pixels > 0) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITES[HudSprite.ATTACK_PROGRESS.ordinal()],
+            ModernSprites.blitPartial(graphics, SPRITES[HudSprite.ATTACK_PROGRESS.ordinal()],
                     18, 18, 0, 18 - pixels, x, y + 18 - pixels, 18, pixels);
         }
     }
